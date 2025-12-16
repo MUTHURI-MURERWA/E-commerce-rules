@@ -1,0 +1,123 @@
+FACTS:
+purchased(john, laptop).
+purchased(john, smartphone).
+purchased(john, tv).
+
+frequently_buys(mary, baby_products).
+history_of(anne, organic_food).
+
+viewed(john, running_shoes).
+viewed(john, fitness_trackers).
+
+preference(anne, eco_friendly).
+preference(paul, vegetarian).
+
+loyalty_member(john).
+
+season(winter).
+located_in(peter, cold_climate).
+
+birthday_within(mary, 7).
+
+Rule Set 1 – Purchase History Rules
+
+recommend(Customer, laptop_bag) :-
+    purchased(Customer, laptop),
+    \+ purchased(Customer, laptop_bag),
+    \+ purchased(Customer, laptop_sleeve).
+
+recommend(Customer, baby_toys_or_clothing) :-
+    frequently_buys(Customer, baby_products),
+    near_holiday.
+
+recommend(Customer, phone_accessories) :-
+    purchased(Customer, smartphone),
+    \+ purchased(Customer, screen_protector),
+    \+ purchased(Customer, phone_case).
+
+recommend(Customer, organic_products) :-
+    history_of(Customer, organic_food).
+
+recommend(Customer, extended_warranty) :-
+    high_value_purchase(Customer, electronics).
+
+
+Rule Set 2 – Browsing Behavior Rules:
+
+recommend(Customer, discount_offer) :-
+    viewed_many_times(Customer, Product),
+    \+ purchased(Customer, Product).
+
+recommend(Customer, sports_apparel) :-
+    viewed(Customer, running_shoes),
+    viewed(Customer, fitness_trackers).
+
+recommend(Customer, gift_sets) :-
+    searched(Customer, gift_for_mother),
+    purchased(Customer, home_decor).
+
+recommend(Customer, blender_accessories) :-
+    spent_time(Customer, kitchen_appliances),
+    abandoned_cart(Customer, blender).
+
+recommend(Customer, top_rated_products) :-
+    clicked_reviews(Customer).
+
+Rule Set 3 – Preferences & Demographics:
+
+recommend(Customer, vegetarian_cookbooks) :-
+    preference(Customer, vegetarian),
+    viewed(Customer, recipe_books).
+
+recommend(Customer, winter_items) :-
+    located_in(Customer, cold_climate),
+    season(winter).
+
+recommend(Customer, eco_friendly_products) :-
+    preference(Customer, eco_friendly).
+
+recommend(Customer, exclusive_deals) :-
+    loyalty_member(Customer).
+
+recommend(Customer, diy_tools) :-
+    wishlist_contains(Customer, home_improvement).
+
+Rule Set 4 – Cross-Sell Rules
+
+recommend(Customer, coffee_accessories) :-
+    added_to_cart(Customer, coffee_maker).
+
+recommend(Customer, tv_accessories) :-
+    purchased(Customer, tv).
+
+recommend(Customer, fashion_accessories) :-
+    purchased(Customer, dress),
+    purchased(Customer, matching_shoes).
+
+recommend(Customer, free_shipping_items) :-
+    ordered(Customer, phone),
+    below_free_shipping(Customer).
+
+Rule Set 5 – Time & Event Rules
+recommend(Customer, birthday_gifts) :-
+    birthday_within(Customer, 7).
+
+recommend(Customer, holiday_gifts) :-
+    holiday_season,
+    purchased_before(Customer, gifts).
+
+recommend(Customer, sale_reminder) :-
+    visited_sale(Customer),
+    \+ completed_purchase(Customer).
+
+recommend(Customer, new_arrivals) :-
+    new_product,
+    viewed_category(Customer).
+
+recommend(Customer, welcome_back_deals) :-
+    inactive(Customer).
+
+SAMPLE QUERIES
+?- recommend(john, What).
+?- recommend(mary, Recommendation).
+?- recommend(anne, eco_friendly_products).
